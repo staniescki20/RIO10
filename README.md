@@ -67,19 +67,3 @@ Após a configuração do ambiente e criação do banco de dados, siga estes pas
 
 Lembre-se de instalar todos os pré-requisitos, pré-configurar o ambiente Django, autenticação do usuário root no MySQL e alterar a variável de senha no arquivo .\app\settings.py.
 
-<h1>## Feature - Histórico Atleta</h1>
-
-1. Foi configurado a models.py para ter uma tabela complementar a core_atleta, chamada: "core_historicoatleta".
-2. Foi configurado a forms.py transformando o campo Curriculo no "ComplementoAtletaHistoricoForm".
-3. Foi editada a view "complemento_cadastro" para adicionar funcionalidade do histórico.
-4. Foi editada a view "editar_cadastro" (precisa ser finalizada) para atualizar os campos a serem editados.
-5. Foi editado os templates "editar_cadastro" e "complemento_cadastro"
-
-Precisamos concluir a lógica para o Django permitir ao Atleta cadastrar mais de um histórico por vez.
-
-<h1>## Desenvolvedores :octocat:</h1>
-
-<p>VonDerLitch "Kelvin Silveira"</p>
-<p>GuilhermeMoraes4</p>
-<p>Gabwasch</p>
-<p>Staniescki20</p>
