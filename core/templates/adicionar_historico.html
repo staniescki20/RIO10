@@ -1,0 +1,427 @@
+<!-- complemento_cadastro.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/area.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/forms.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/resultado_pesquisa.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <title>Novo Histórico</title>
+</head>
+<body>
+    <header class="topo-site">
+        <nav class="navbar navbar-expand-lg box-shadow menu-principal">
+            <div class="container-fluid">
+            
+                <a class="navbar-brand" href="{% url 'index' %}">Rio10</a>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="{% url 'index' %}" class="nav-link">
+                                Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'minha_area' %}" class="nav-link space">
+                                Minha Área
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav ml-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="{% url 'logout' %}" aria-current="page" class="nav-link">
+                                Sair
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        <strong>Corrija os seguintes erros:</strong>
+        <ul>
+        {% for field, errors in form.errors.items %}
+            {% for error in errors %}
+            <li>{{ field }}: {{ error }}</li>
+            {% endfor %}
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    <main class="container bg-light rounded my-2 user-select-none" style="--bs-bg-opacity: .5">
+        <h2 class="display-4 text-center">Adicionar Histórico(s):</h2>
+        <form method="post" action="{% url 'adicionar_historico' atleta_id=atleta.id %}" class="row g-3 needs-validation justify-content-center" novalidate>
+
+            {% csrf_token %}
+            <div class="form-group mb-3">
+                <label for="{{ form.curriculo.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+
+                    {{ form.historico1_data_inicio }}
+
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+
+                    {{ form.historico1_data_fim }}
+
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico_clube.id_for_label }}" class="form-label">Clube</label>
+
+                    {{ form.historico1_clube }}
+
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico_partidas.id_for_label }}" class="form-label">Partidas</label>
+
+                    {{ form.historico1_partidas }}
+
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico_gols.id_for_label }}" class="form-label">Gols</label>
+
+                    {{ form.historico1_gols }}
+
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico_assistencias.id_for_label }}" class="form-label">Assistências</label>
+
+                    {{ form.historico1_assistencias }}
+
+                </div>
+            </div>
+            <div class="form-group mb-3 d-none" id="historico2">
+                <label for="{{ form.historico2_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico2_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico2_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico2_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico2_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico2_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico2_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico2_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico2_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico2_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico2_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico2_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico2_assistencias }}
+                </div>
+            </div>
+            
+            <div class="form-group mb-3 d-none" id="historico3">
+                <label for="{{ form.historico3_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico3_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico3_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico3_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico3_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico3_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico3_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico3_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico3_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico3_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico3_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico3_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico3_assistencias }}
+                </div>
+            </div>
+            
+            <div class="form-group mb-3 d-none" id="historico4">
+                <label for="{{ form.historico4_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico4_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico4_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico4_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico4_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico4_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico4_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico4_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico4_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico4_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico4_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico4_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico4_assistencias }}
+                </div>
+            </div>
+            
+            <div class="form-group mb-3 d-none" id="historico5">
+                <label for="{{ form.historico5_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico5_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico5_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico5_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico5_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico5_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico5_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico5_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico5_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico5_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico5_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico5_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico5_assistencias }}
+                </div>
+            </div>
+            
+            <div class="form-group mb-3 d-none" id="historico6">
+                <label for="{{ form.historico6_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico6_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico6_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico6_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico6_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico6_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico6_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico6_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico6_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico6_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico6_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico6_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico6_assistencias }}
+                </div>
+            </div>
+            
+            <div class="form-group mb-3 d-none" id="historico7">
+                <label for="{{ form.historico7_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico7_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico7_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico7_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico7_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico7_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico7_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico7_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico7_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico7_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico7_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico7_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico7_assistencias }}
+                </div>
+            </div>            
+            <div class="form-group mb-3 d-none" id="historico8">
+                <label for="{{ form.historico8_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico8_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico8_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico8_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico8_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico8_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico8_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico8_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico8_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico8_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico8_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico8_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico8_assistencias }}
+                </div>
+            </div>
+            
+            <div class="form-group mb-3 d-none" id="historico9">
+                <label for="{{ form.historico9_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico9_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico9_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico9_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico9_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico9_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico9_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico9_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico9_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico9_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico9_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico9_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico9_assistencias }}
+                </div>
+            </div>
+            
+            <div class="form-group mb-3 d-none" id="historico10">
+                <label for="{{ form.historico10_data_inicio.id_for_label }}" class="form-label"><h5>Experiência Futebolística:</h5></label>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico10_data_inicio.id_for_label }}" class="form-label">Data de Início da Passagem</label>
+                    {{ form.historico10_data_inicio }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico10_data_fim.id_for_label }}" class="form-label">Data de Fim da Passagem</label>
+                    {{ form.historico10_data_fim }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico10_clube.id_for_label }}" class="form-label">Clube</label>
+                    {{ form.historico10_clube }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico10_partidas.id_for_label }}" class="form-label">Partidas</label>
+                    {{ form.historico10_partidas }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico10_gols.id_for_label }}" class="form-label">Gols</label>
+                    {{ form.historico10_gols }}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.historico10_assistencias.id_for_label }}" class="form-label">Assistências</label>
+                    {{ form.historico10_assistencias }}
+                </div>
+            </div>            
+            <div class="mb-6">
+                <button type="submit" class="btn btn-success">Salvar Histórico</button>
+                <button type="button" id="btnAdicionarHistorico" class="btn btn-success">Adicionar Histórico</button>
+    </main>
+    <footer>
+        <span class="copy"> Copyright© 2024 Datasight</span>
+        <div class="card">
+            <a class="socialContainer containerOne" href="#">
+              <svg viewBox="0 0 16 16" class="socialSvg instagramSvg"> <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path> </svg>
+            </a>
+              <a class="socialContainer containerThree" href="#">
+                <svg viewBox="0 0 430 512" class="socialSvg"  fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"
+      ></path>
+    </svg>
+              </a> 
+
+            <a class="socialContainer containerThree" href="#">
+              <svg viewBox="0 0 448 512" class="socialSvg linkdinSvg"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>
+            </a>
+            
+           
+          </div>             
+    </footer>
+    {% load static %}
+    <script type="module" src="{% static 'js/script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.a11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+    <script>
+        // Primeiro, obtenha referências para os elementos que você deseja mostrar/ocultar
+        let btnAdicionarHistorico = document.getElementById('btnAdicionarHistorico');
+        let experienciaFutebolistica2 = document.getElementById('historico2');
+        let experienciaFutebolistica3 = document.getElementById('historico3');
+        let experienciaFutebolistica4 = document.getElementById('historico4');
+        let experienciaFutebolistica5 = document.getElementById('historico5');
+        let experienciaFutebolistica6 = document.getElementById('historico6');
+        let experienciaFutebolistica7 = document.getElementById('historico7');
+        let experienciaFutebolistica8 = document.getElementById('historico8');
+        let experienciaFutebolistica9 = document.getElementById('historico9');
+        let experienciaFutebolistica10 = document.getElementById('historico10');
+    
+        // Inicialize um contador para acompanhar o número de cliques
+        let clickCount = 0;
+    
+        // Adicione um ouvinte de eventos ao botão
+        btnAdicionarHistorico.addEventListener('click', function() {
+            // Incrementar o contador
+            clickCount++;
+    
+            // Se o número de cliques for menor ou igual a 9, mostre o próximo histórico
+            if (clickCount <= 9) {
+                // Construa o ID do próximo histórico
+                let nextHistoricoId = 'historico' + (clickCount + 1);
+    
+                // Obtenha a referência para o próximo histórico
+                let nextHistorico = document.getElementById(nextHistoricoId);
+    
+                // Remova a classe 'd-none' para mostrar o próximo histórico
+                nextHistorico.classList.remove('d-none');
+            }
+    
+            // Se o número de cliques for 10, oculte o botão
+            if (clickCount === 9) {
+                // Adicione a classe 'd-none' ao botão para ocultá-lo
+                btnAdicionarHistorico.classList.add('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

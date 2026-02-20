@@ -1,0 +1,15 @@
+{% load i18n %}{% autoescape off %}
+
+Olá, Equipe Rio10!
+
+Gostaria de abrir uma solicitação de alterações no meu cadastro.
+
+Gostaria de alterar os campos:
+
+{{ campo_a_ser_editado_formulario }}
+
+Muito obrigado!
+
+{{user.get_first_name}}
+{% endautoescape %}
+

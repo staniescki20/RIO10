@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/pesquisa_dinamica.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.8.1/nouislider.min.css" integrity="sha512-qveKnGrvOChbSzAdtSs8p69eoLegyh+1hwOMbmpCViIwj7rn4oJjdmMvWOuyQlTOZgTlZA0N2PXA7iA8/2TUYA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Pesquisa Inteligente</title>
+    <style>
+        
+    </style>
+</head>
+<body class="d-flex justify-content-center align-items-center full-height">
+    <header class="topo-site">
+        <div class="container-fluid">
+            <nav class="navbar navbar-expand-lg menu-principal">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                    <a class="navbar-brand" href="{% url 'index' %}">Rio10</a>  
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        {% if request.user.is_authenticated %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'index' %}">Home</a> 
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link space" aria-current="page" href="{% url 'minha_area' %}">Minha Área</a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'index' %}">Home</a> 
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="{% url 'login' %}">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="{% url 'cadastro' %}">Cadastre-se</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                    {% if request.user.is_authenticated %}
+                        <ul class="navbar-nav ml-auto mb-2 mb-lg-0 text-center">
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="{% url 'logout' %}">Sair</a>
+                            </li>
+                        </ul>
+                    {% endif %}
+                </div>
+            </nav>            
+        </div>
+    </header>
+       
+    <main class="container bg-light rounded my-2 text-center" style="--bs-bg-opacity: .5">
+        {% block content %}
+        <h2 class="mb-4">Pesquisa Inteligente:</h2>
+        <p><strong>Realize uma pesquisa dinâmica para encontrar atletas com as características desejadas.</strong></p>
+        <form class="d-flex justify-content-center align-items-center flex-column" method="get" action="{% url 'resultado_pesquisa' %}">
+            <div class="mb-3 w-50 d-flex flex-column align-items-center">
+                <label for="nome" class="form-label">Nome</label>
+                <input type="text" name="nome" id="nome" class="form-control p-2 w-100" placeholder="Nome">
+            </div>
+            <div class="mb-3 w-50 d-flex flex-column align-items-center">             
+                <label for="nacionalidade" class="form-label">Nacionalidade</label>
+                <select name="nacionalidade" id="nacionalidade" class="form-control  p-2 w-100">
+                    <option value="">Selecionar país</option>
+                    <option value="Brasileiro">Brasileiro</option>
+                    <option value="Argentino">Argentino</option>
+                    <option value="Uruguaio">Uruguaio</option>
+                    <option value="Chileno">Chileno</option>
+                    <option value="Paraguaio">Paraguaio</option>
+                    <option value="Peruano">Peruano</option>
+                    <option value="Colombiano">Colombiano</option>
+                    <option value="Equatoriano">Equatoriano</option>
+                    <option value="Venezuelano">Venezuelano</option>
+                    <option value="Boliviano">Boliviano</option>
+                    <option value="Sul-africano">Sul-africano</option>
+                    <option value="Nigeriano">Nigeriano</option>
+                    <option value="Marroquino">Marroquino</option>
+                    <option value="Argelino">Argelino</option>
+                    <option value="Tunisiano">Tunisiano</option>
+                    <option value="Inglês">Inglês</option>
+                    <option value="Italiano">Italiano</option>
+                    <option value="Francês">Francês</option>
+                    <option value="Alemão">Alemão</option>
+                    <option value="Holandês">Holandês</option>
+                    <option value="Belga">Belga</option>
+                    <option value="Português">Português</option>
+                    <option value="Sueco">Sueco</option>
+                </select>
+            </div>
+            <div class="mb-3 w-50">
+                <label for="ano_nascimento_min" class="form-label">Ano de Nascimento</label>
+                <div class="range-label">
+                    <span>1900</span>
+                    <span>2024</span>
+                </div>
+                <div class="range-value">
+                    <span id="ano_nascimento_min_value">1900</span> - <span id="ano_nascimento_max_value">2024</span>
+                </div>
+                <input type="hidden" name="ano_nascimento_min" id="ano_nascimento_min">
+                <input type="hidden" name="ano_nascimento_max" id="ano_nascimento_max">
+                <div id="ano_nascimento_slider"></div>
+            </div>
+            
+            <div class="mb-3 w-50">
+                <label for="altura_min" class="form-label">Altura (cm)</label>
+                <div class="range-label">
+                    <span>130</span>
+                    <span>230</span>
+                </div>
+                <div class="range-value">
+                    <span id="altura_min_value">130</span> - <span id="altura_max_value">230</span>
+                </div>
+                <input type="hidden" name="altura_min" id="altura_min">
+                <input type="hidden" name="altura_max" id="altura_max">
+                <div id="altura_slider"></div>
+            </div>
+            
+            <div class="mb-3 w-50">
+                <label for="peso_min" class="form-label">Peso (kg)</label>
+                <div class="range-label">
+                    <span>40</span>
+                    <span>150</span>
+                </div>
+                <div class="range-value">
+                    <span id="peso_min_value">40</span> - <span id="peso_max_value">150</span>
+                </div>
+                
+                <div id="peso_slider"><input type="hidden" name="peso_min" id="peso_min">
+                    <input type="hidden" name="peso_max" id="peso_max"></div>
+            </div>
+            
+            <div class="mb-3 w-50">
+                <label for="posicao" class="form-label">Posição</label>
+                <select name="posicao" id="posicao" class="form-control  p-2 w-100">
+                    <option value="">Selecionar posição</option>
+                    <option value="atacante">Atacante</option>
+                    <option value="meio_campo">Meio-Campo</option>
+                    <option value="defensor">Defensor</option>
+                    <option value="goleiro">Goleiro</option>
+                    <option value="volante">Volante</option>
+                    <option value="zagueiro">Zagueiro</option>
+                    <option value="meia">Meia</option>
+                    <option value="meia_atacante">Meia-Atacante</option>
+                    <option value="centroavante">Centroavante</option>
+                    <option value="ponta_esquerda">Ponta-Esquerda</option>
+                    <option value="ponta_direita">Ponta-Direita</option>
+                    <option value="meia_esquerda">Meia-Esquerda</option>
+                    <option value="meia_direita">Meia-Direita</option>
+                    <option value="segundo_volante">Segundo-Volante</option>
+                    <option value="segundo_atacante">Segundo-Atacante</option>
+                    <option value="lateral_direito">Lateral-Direito</option>
+                    <option value="lateral_esquerdo">Lateral-Esquerdo</option>
+                </select>
+            </div>
+            <div class="mb-3 w-50">
+                <label for="caracteristica" class="form-label">Característica</label>
+                <select name="caracteristica" id="caracteristica" class="form-control  p-2 w-100">
+                    <option value="">Selecionar característica</option>
+                    <option value="rapido">Rápido</option>
+                    <option value="driblador">Driblador</option>
+                    <option value="bom_passe">Bom Passe</option>
+                    <option value="bom_chute">Bom Chute</option>
+                    <option value="bom_jogo_aereo">Bom Jogo Aéreo</option>
+                    <option value="tatico">Tático</option>
+                    <option value="forte">Forte</option>
+                    <option value="resistente">Resistente</option>
+                    <option value="agil">Ágil</option>
+                    <option value="habilidoso">Habilidoso</option>
+                    <option value="defensivo">Defensivo</option>
+                    <option value="marcador">Marcador</option>
+                    <option value="inteligente">Inteligente</option>
+                    <option value="disciplinado">Disciplinado</option>
+                    <option value="lider">Líder</option>
+                    <option value="resiliente">Resiliente</option>
+                    <option value="colaborativo">Colaborativo</option>
+                    <option value="adaptavel">Adaptável</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-outline-success">Pesquisar</button>
+        </form>
+        {% endblock %}
+    </main>
+    <footer>
+        <span class="copy"> Copyright© 2024 Datasight</span>
+        <div class="card">
+            <a class="socialContainer containerOne" href="#">
+              <svg viewBox="0 0 16 16" class="socialSvg instagramSvg"> <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path> </svg>
+            </a>
+              <a class="socialContainer containerThree" href="#">
+                <svg viewBox="0 0 430 512" class="socialSvg"  fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"
+      ></path>
+    </svg>
+              </a> 
+    
+            <a class="socialContainer containerThree" href="#">
+              <svg viewBox="0 0 448 512" class="socialSvg linkdinSvg"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>
+            </a>
+            
+           
+          </div>             
+    </footer>
+    
+    {% load static %}
+    <script type="module" src="{% static 'js/script.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.8.1/nouislider.min.js" integrity="sha512-g/feAizmeiVKSwvfW0Xk3ZHZqv5Zs8PEXEBKzL15pM0SevEvoX8eJ4yFWbqakvRj7vtw1Q97bLzEpG2IVWX0Mg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script type="module" src="{% static 'js/pesquisa.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+    <script>
+        function updateAlturaMinValue(value) {
+            document.getElementById('altura_min_value').innerText = value;
+        }
+
+        function updateAlturaMaxValue(value) {
+            document.getElementById('altura_max_value').innerText = value;
+        }
+
+        function updatePesoMinValue(value) {
+            document.getElementById('peso_min_value').innerText = value;
+        }
+
+        function updatePesoMaxValue(value) {
+            document.getElementById('peso_max_value').innerText = value;
+        }
+
+        function updateAnoNascimentoMinValue(value) {
+            document.getElementById('ano_nascimento_min_value').innerText = value;
+        }
+
+        function updateAnoNascimentoMaxValue(value) {
+            document.getElementById('ano_nascimento_max_value').innerText = value;
+        }
+    </script>
+</body>
+</html>

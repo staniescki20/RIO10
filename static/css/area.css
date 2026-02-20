@@ -1,0 +1,27 @@
+#profile-picture {
+    width: 250px !important;
+    height: 400px !important;
+    object-fit: cover !important;
+    border-radius: 20px !important;
+}
+
+hr{
+    margin-top: 4vh !important;
+    margin-bottom: 4vh !important;
+}
+
+li{
+    list-style: none !important;
+    text-decoration: none !important;
+}
+
+.btn{
+    margin: 2vh !important;
+    padding: 2vh !important;
+    list-style: none !important;
+    text-decoration: none !important;
+}
+
+.btn a{
+    text-decoration: none !important;
+}

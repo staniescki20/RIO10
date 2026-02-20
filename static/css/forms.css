@@ -1,0 +1,84 @@
+
+.img-fluid {
+    height: 100vh;
+    object-fit: cover;
+}
+
+.login-section {
+    background-color: #355e3b !important;
+    height: 100vh;
+    color: #fff;
+    padding: 10vh !important;
+}
+
+.login-container {
+    max-width: 400px;
+    width: 100%;
+    padding: 40px;
+    margin: auto;
+    border-radius: 8px;
+}
+
+.form-group input{
+    margin: 2vh !important;
+    height: 6vh !important;
+    border: none !important;
+    padding: 1vh !important;
+}
+.form-group select{
+    margin: 2vh !important;
+    height: 6vh !important;
+    border: none !important;
+    padding: 1vh !important;
+}
+
+.form-check input {
+    margin-right: 8px !important;
+    width: 10px !important;
+    height: 10px !important;
+    background-color: #08751fc5 !important;
+    padding: 10px !important;
+    margin-top: 5px !important
+  }
+
+
+
+.img-fluid{
+    width: 100% !important;
+    height: 100vh !important;
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    background-color: #eef;
+    border: 1px solid #ccc;
+    width: 75% !important;
+}
+
+.btn-success {
+    padding: 1vh !important;
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.links a {
+    text-decoration: none;
+    color: #a3e635 !important;
+}
+
+.links a:hover {
+    color: #85c20e !important;
+}
+
+h2{
+    width: 100% !important;
+    font-size: 2.4em !important;
+    margin-bottom: 5vh !important;
+}

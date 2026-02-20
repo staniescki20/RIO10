@@ -1,0 +1,29 @@
+
+body {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+}
+
+header{
+    flex: 1 !important;
+}
+main {
+    
+    flex: 2 !important;
+   
+}
+.range-label {
+    display: flex !important;
+    justify-content: space-between !important;
+}
+.range-value {
+    text-align: center !important;
+}
+.btn{
+    width: 15vh !important;
+    height: 5vh !important;
+    font-size: 1.2em !important;
+    text-align: center !important;
+}
+

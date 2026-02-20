@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+*{
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.topo-site {
+  height: 100px;
+  background-color: #1B4119; 
+  display: flex;
+  width: 100% !important;
+  align-items: center;
+}
+
+.navbar {
+  width: 100% !important;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.navbar-brand {
+  color: #7DCE13; 
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 2vh !important;
+  color: #fff !important;
+}
+
+.navbar-nav .nav-link {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #fff !important;
+  text-decoration: underline; 
+  text-decoration-color: #91ff00; 
+  
+}
+
+.space {
+  margin-right: 13vh !important;
+}
+
+
+.lateral-esquerda{
+  padding-left: 10vh !important;
+}
+
+
+#navbarTogglerDemo01{
+  width: 100% !important;
+  margin: 2vh !important;
+  display: flex !important;
+
+}
+
+.menu-principal {
+  display: flex;
+  justify-content: flex-start;
+}
+
+
+.navbar-nav {
+  display: flex;
+  flex-direction: column; 
+  position: absolute; 
+  right: 5vh !important; 
+}
+
+
+.navbar-nav .nav-item {
+  margin-right: 60px !important; 
+}
+.navbar-nav .nav-item:last-child{
+  margin-right: 0 !important; 
+}
+
+main{
+  width: 100% !important;
+  position: relative; 
+}
+
+h1, h5{
+  text-align: center !important;
+}
+h1{
+  font-size: 4rem !important;
+  margin-top: 10vh !important;
+}
+h5{
+  margin-bottom: 10vh !important;
+}
+
+.intro-index{
+  display: flex !important;
+  align-items: center;
+  position: relative; 
+}
+
+.bkg-txt{
+  width: 60% !important;
+  height: 80vh !important;
+  background-color: #4FC03D;
+  border-top-right-radius: 40px;
+  border-bottom-right-radius: 40px;
+  position: relative;
+  padding-left: 5vh !important;
+  padding-top: 10vh !important;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  color: #fff;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5), -5px -5px 15px rgba(0, 0, 0, 0.3) !important; 
+}
+
+.photo-intro{
+  width: 40%!important;
+  height: 70vh !important;
+  background-color: #000;
+  z-index: 1 !important;
+  position: absolute; 
+  right:30vh; 
+  top: 50%; 
+  transform: translateY(-50%);
+}
+.photo-the-fato{
+  width: 100%;
+  height: 100%;
+}
+
+.bkg-txt h3{
+  width: 70%;
+  font-size: 1.6em;
+}
+.bkg-txt h4{
+  width: 70%;
+  font-size: 1.5em;
+  font-weight: 600;
+ margin-top: 2vh !important;
+}
+
+.bkg-txt p{
+ font-size: 1.2em;
+ width: 70%;
+ margin-top: 5vh !important;
+}
+
+.instruction{
+  height: 80vh;
+  width: 100%;
+  font-family: 'Canter-Light',Arial, Helvetica, sans-serif;
+  margin-top: 20vh !important;
+}
+
+.title-instruction {
+  text-align: center;
+  font-size: 2.4em;
+  margin-bottom: 10vh !important;
+}
+
+.highlight {
+  color: limegreen;
+}
+
+ol {
+  width: 50%;
+  float: left;
+  margin-left: 20vh !important;
+}
+
+.instruction li:first-child {
+  margin-top: 2vh !important;
+}
+
+.instruction li {
+  margin-bottom: 10px;
+  font-size: 1.6em;
+  font-weight: 50;
+  margin-top: 4vh !important;
+}
+
+.instruction li:last-child{
+  margin-bottom: 10vh !important;
+}
+
+.gif-container {
+  float: right;
+  width: 460px!important;
+  height: 400px;
+  border: 1px solid #000;
+  padding: 20px;
+  text-align: center;
+  margin-top: 20px;
+  margin-right: 20vh !important;
+}
+
+footer{
+  margin: 0;
+  width: 100% !important;
+  height: 200px !important;
+  background-color:#1B4119 !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column !important;
+  color: #fff !important;
+}
+
+.copy{
+  font-size: .6em !important;
+  
+}
+
+.card {
+  background-color: #1B4119 !important;
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 25px;
+  gap: 20px;
+  flex-direction: row !important;
+  border: none !important;
+}
+
+/* for all social containers*/
+.socialContainer {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition-duration: .3s;
+}
+/* instagram*/
+.containerOne:hover {
+  background-color: #1c331b;
+  transition-duration: .3s;
+}
+/* twitter*/
+.containerTwo:hover {
+  background-color: #1c331b;
+  transition-duration: .3s;
+}
+/* linkdin*/
+.containerThree:hover {
+  background-color:#1c331b;
+  transition-duration: .3s;
+}
+/* Whatsapp*/
+.containerFour:hover {
+  background-color:#1c331b;
+  transition-duration: .3s;
+}
+
+.socialContainer:active {
+  transform: scale(0.9);
+  transition-duration: .3s;
+}
+
+.socialSvg {
+  width: 17px;
+}
+
+.socialSvg path {
+  fill: rgb(255, 255, 255);
+}
+
+.socialContainer:hover .socialSvg {
+  animation: slide-in-top 0.3s both;
+}
+
+@keyframes slide-in-top {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 992px) and (min-width: 784px) {
+.navbar{
+  align-items: center !important;
+}
+  .navbar-nav{
+ flex-direction: row !important;
+  }
+#navbarTogglerDemo01{
+  width: 100% !important;
+  margin: 0 !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+
+position: absolute;
+width: 1728px;
+height: 100px;
+left: 0px;
+top: 0px;
+
+background: #1B4119;
+
+*/

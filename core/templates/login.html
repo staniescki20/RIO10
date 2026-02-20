@@ -1,0 +1,254 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/forms.css' %}">
+    <link rel="stylesheet" href="{% static 'fonts/Canter-Light.ttf' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <title>Login - Rio10</title>
+</head>
+<body>
+    <header class="topo-site">
+        <div class="container-fluid">
+            <nav class="navbar navbar-expand-lg menu-principal">
+            
+                <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                    <a class="navbar-brand" href="{% url 'index' %}">Rio10</a>  
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        {% if request.user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}">Home</a> 
+                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="{% url 'minha_area' %}">Minha Área</a>
+                            </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}">Home</a> 
+                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="{% url 'login' %}">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="{% url 'cadastro' %}">Cadastre-se</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                    {% if request.user.is_authenticated %}
+                        <ul class="navbar-nav ml-auto mb-2 mb-lg-0 text-center">
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-outline-danger" aria-current="page" href="{% url 'logout' %}">Sair</a>
+                            </li>
+                        </ul>
+                    {% endif %}
+                </div>
+            </nav>            
+        </div>
+    </header>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+    <main>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6 p-0">
+                    <img src="../../static/imagens/bkgForm.jpg" alt="Soccer" class="img-fluid">
+                </div>
+                <div class="col-md-6 login-section d-flex align-items-center">
+                    <div class="login-container">
+                        <h2>Faça o Login:</h2>
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}
+                        <form method="post" action="{% url 'login' %}">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="{{ form.username.id_for_label }}" class="form-label">E-mail</label>
+                                {{ form.username }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.password.id_for_label }}">Senha</label>
+                                {{ form.password }}
+                            </div>
+                            <button type="submit" class="btn btn-success btn-block">Entrar</button>
+                        </form>
+                        <p class="links">
+                        <a href="#" class="mt-2">Esqueci minha senha</a>
+                    </p>
+                        <p class="mt-4 links">Ainda não tem suas credenciais no RIO10? <a href="#">Cadastre-se AQUI</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+ <!--
+    <header>
+        <nav class="navbar navbar-expand-lg box-shadow fixed-top bg-dark" data-bs-theme="dark">
+            <div class="container-fluid">
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                <a class="navbar-brand" href="{% url 'index' %}">Rio10</a>
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'cadastro' %}">Cadastre-se</a>
+
+                            </li>
+                        </li>
+                    </ul>
+              </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container bg-light rounded my-2" style="--bs-bg-opacity: .5">
+        <div class="row align-itens-center">
+            <h2 class="display-4 text-center">Faça o Login:</h2>
+            {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'success' %}
+                    <div class="alert alert-success">
+                        <ul>
+                            <li>{{ message }}</li>
+                        </ul>
+                    </div>
+                {% elif message.tags == 'error' %}
+                    <div class="alert alert-danger">
+                        <ul>
+                            <li>{{ message }}</li>
+                        </ul>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+            <form class="row g-3 needs-validation justify-content-center user-select-none" novalidate method="post" action="{% url 'login' %}">
+                <div class="col-lg-6 col-xl-6">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.username.id_for_label }}" class="form-label">E-mail</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.password.id_for_label }}" class="form-label">Senha</label>
+                        {{ form.password }}
+                    </div>
+                </div>
+                <div class="col-md-12 text-center">
+                    <button class="btn btn-primary mb-3" type="submit">Entrar</button>
+                    <a class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#esqueciMinhaSenhaModal" href="#">Esqueci minha senha</a>
+                </div>
+            </form>
+        </div>
+    </main>
+    <footer class="bg-dark text-white">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-md-3 py-3">
+                    <h4 class="h6">PÁGINAS</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'index' %}" class="link">Home</a></li>
+                        <li><a href="clube.html" class="link">Clube</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 py-3">
+                    <h4 class="h6">OUTROS</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="link">Contato</a></li>
+                        <li><a href="#" class="link">Sugestões</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 py-3">
+                    <h4 class="h6">SUPORTE</h4>
+                    <ul class="list-unstyled text-light">
+                        <li>suporte@gmail.com</li>
+                        <li>51 99999-9999</li>
+                        <li data-semana="1,2,3,4,5" data-horario="8,20">De Seg. à Sex. das 8h às 20h</li>
+                    </ul>
+                </div>
+                <div class="col-md-2 py-3">
+                    <h4 class="h6">REDES SOCIAIS</h4>
+                    <ul class="list-unstyled">
+                        <li>
+                            <button type="button" class="btn btn-outline-light mb-2"><img src="{% static 'imagens/facebook.svg' %}" style="height: 20px;"> Facebook</button>
+                        </li>
+                        <li>
+                            <button type="button" class="btn btn-outline-light mb-2"><img src="{% static 'imagens/instagram.svg' %}" style="height: 20px;"> Instagram</button>
+                        </li>
+                        <li>
+                            <button type="button" class="btn btn-outline-light mb-2"><img src="{% static 'imagens/threads.svg' %}" style="height: 20px;"> Threads</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    -->
+    <footer>
+        <span class="copy"> Copyright© 2024 Datasight</span>
+        <div class="card">
+            <a class="socialContainer containerOne" href="#">
+              <svg viewBox="0 0 16 16" class="socialSvg instagramSvg"> <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path> </svg>
+            </a>
+              <a class="socialContainer containerThree" href="#">
+                <svg viewBox="0 0 430 512" class="socialSvg"  fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"
+      ></path>
+    </svg>
+              </a> 
+
+            <a class="socialContainer containerThree" href="#">
+              <svg viewBox="0 0 448 512" class="socialSvg linkdinSvg"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>
+            </a>
+            
+           
+          </div>             
+    </footer>
+    {% load static %}
+    <script type="module" src="{% static 'js/script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha384-KyZXEAg3QhqLMpG8r+Knujsl7/7e5ROePVGO2pF5p5rWfg3ezCTOeF49iLJQW8we" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-W1Qh9HxwDrAeJK21ZW29k2tCkETUKH3Qm5f5OeTwOYjG/kA6PpT4ePjo/1eCVLg+" crossorigin="anonymous"></script>
+</body>
+<!-- Modal de Esqueci minha senha -->
+<div class="modal fade" id="esqueciMinhaSenhaModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Esqueci minha senha</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action="{% url 'reset_password' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="emailReset" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="emailReset" name="emailReset" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar E-mail de Redefinição</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
